@@ -1,1 +1,18 @@
-@import "tailwindcss";
+@import 'tailwindcss';
+
+@theme {
+  --color-primary-100: #e3d5d0;
+  --color-primary-200: #a55c4d;
+  --color-primary-300: #8a2312;
+  --color-primary-400: #4a120d;
+}
+
+@layer base {
+  body {
+    @apply bg-black text-white;
+  }
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+}

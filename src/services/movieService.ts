@@ -1,21 +1,52 @@
 import api from '@/lib/axios';
-// import { Movie, MovieResponse } from '@/types/movie';
+import type {
+  MovieResponse,
+  MovieDetail,
+  CreditsResponse,
+  VideoResponse,
+} from '@/types/movie';
 
-// TODO: Create service functions to fetch data from TMDB API
+// Service functions to fetch data from TMDB API
 // Reference: https://developer.themoviedb.org/reference/intro/getting-started
 
 export const movieService = {
-  // TODO: Implement getPopularMovies function
-  // Endpoint: GET /movie/popular
+  // Mengambil daftar film populer / trending
+  getPopularMovies: async (): Promise<MovieResponse> => {
+    const response = await api.get<MovieResponse>('/trending/movie/day');
+    return response.data;
+  },
 
-  // TODO: Implement getNowPlayingMovies function
-  // Endpoint: GET /movie/now_playing
+  // Mengambil daftar film yang sedang tayang (Now Playing)
+  getNowPlayingMovies: async (): Promise<MovieResponse> => {
+    const response = await api.get<MovieResponse>('/movie/now_playing');
+    return response.data;
+  },
 
-  // TODO: Implement getMovieDetails function
-  // Endpoint: GET /movie/{movie_id}
+  // Mengambil detail lengkap film berdasarkan ID
+  getMovieDetails: async (movieId: number): Promise<MovieDetail> => {
+    const response = await api.get<MovieDetail>(`/movie/${movieId}`);
+    return response.data;
+  },
 
-  // TODO: Implement searchMovies function
-  // Endpoint: GET /search/movie
+  // Mengambil informasi pemeran (cast & crew) suatu film
+  getMovieCredits: async (movieId: number): Promise<CreditsResponse> => {
+    const response = await api.get<CreditsResponse>(
+      `/movie/${movieId}/credits`
+    );
+    return response.data;
+  },
 
-  // TODO: Add more endpoints as needed
+  // Mengambil video/trailer suatu film
+  getMovieVideos: async (movieId: number): Promise<VideoResponse> => {
+    const response = await api.get<VideoResponse>(`/movie/${movieId}/videos`);
+    return response.data;
+  },
+
+  // Mencari film berdasarkan keyword
+  searchMovies: async (query: string): Promise<MovieResponse> => {
+    const response = await api.get<MovieResponse>('/search/movie', {
+      params: { query },
+    });
+    return response.data;
+  },
 };

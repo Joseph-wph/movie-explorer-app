@@ -1,20 +1,44 @@
 import { type ClassValue, clsx } from 'clsx';
 import { twMerge } from 'tailwind-merge';
 
-// Utility function for merging Tailwind classes
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
 
-// TODO: Add utility functions for image URLs
-// Hint: TMDB returns relative paths, you need to construct full image URLs
-// Reference: https://developer.themoviedb.org/docs/image-basics
+/**
+ * Utility function for image URLs
+ * TMDB returns relative paths, we need to construct full image URLs
+ * Reference: https://developer.themoviedb.org/docs/image-basics
+ */
+export function getImageUrl(
+  path: string | null,
+  size: string = 'w500'
+): string {
+  if (!path) return '';
+  if (path.startsWith('http')) return path;
 
-export function getImageUrl(path: string, size: string = 'original'): string {
-  // TODO: Implement image URL construction
-  // Use VITE_TMDB_IMAGE_BASE_URL from environment variables
-  return '';
+  const imageBaseUrl =
+    import.meta.env.VITE_TMDB_IMAGE_URL || 'https://image.tmdb.org/t/p/';
+
+  const finalUrl = `${imageBaseUrl}${size}${path}`;
+  console.log('Generated Image URL:', finalUrl); // <-- Cek ini di console browser
+
+  return finalUrl;
 }
 
-// TODO: Add more utility functions as needed
-// Examples: formatDate, formatRuntime, etc.
+export function formatDate(dateString: string): string {
+  if (!dateString) return '-';
+  const options: Intl.DateTimeFormatOptions = {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+  };
+  return new Date(dateString).toLocaleDateString('id-ID', options);
+}
+
+export function formatRuntime(minutes: number): string {
+  if (!minutes) return '-';
+  const hours = Math.floor(minutes / 60);
+  const remainingMinutes = minutes % 60;
+  return hours > 0 ? `${hours}h ${remainingMinutes}m` : `${remainingMinutes}m`;
+}
