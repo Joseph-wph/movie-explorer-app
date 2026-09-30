@@ -58,3 +58,11 @@ export const useSearchMovies = (query: string) => {
     enabled: !!query && query.trim().length > 0,
   });
 };
+
+export const useMovieVideos = (movieId: number) => {
+  return useQuery({
+    queryKey: ['movieVideos', movieId],
+    queryFn: () => movieService.getMovieVideos(movieId),
+    enabled: !!movieId,
+  });
+};

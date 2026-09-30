@@ -1,11 +1,9 @@
 import { useState } from 'react';
-
 import { useNowPlayingMovies } from '@/hooks/useMovies';
-
 import { MovieGrid } from '@/components/features/movieGrid';
 
 export function NewRelease() {
-  const [visibleMovies, setVisibleMovies] = useState(10);
+  const [visibleMovies, setVisibleMovies] = useState(15);
 
   const { data, isLoading } = useNowPlayingMovies();
 
@@ -20,10 +18,10 @@ export function NewRelease() {
   const hasMoreMovies = visibleMovies < allMovies.length;
 
   return (
-    <section className='relative w-full py-12'>
+    <section className='relative w-full py-10'>
       <div className='w-full max-w-350 mx-auto px-6 md:px-12 lg:px-24'>
-        <div className='space-y-6'>
-          <h2 className='text-xl font-bold'>New Release</h2>
+        <div className='space-y-10'>
+          <h2 className='text-[24px] lg:text-[36px] font-bold'>New Release</h2>
 
           <MovieGrid movies={movies} isLoading={isLoading} showRank={false} />
 
@@ -31,7 +29,7 @@ export function NewRelease() {
           {hasMoreMovies && (
             <div className='relative flex justify-center pt-12'>
               {/* Gradient */}
-              <div className='pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-linear-to-t from-black via-black/70 to-transparent' />
+              <div className='pointer-events-none absolute inset-x-0 bottom-0 h-100 bg-linear-to-t from-black via-black/80 to-transparent' />
 
               <button
                 type='button'

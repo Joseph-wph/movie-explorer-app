@@ -54,8 +54,8 @@ export function Trending() {
   }
 
   return (
-    <section className='px-4 py-10 md:px-35 md:py-22 space-y-6'>
-      <h2 className='text-xl font-bold'>Trending Now</h2>
+    <section className='px-4 py-5 md:px-35 md:py-15 space-y-10'>
+      <h2 className='text-[24px] lg:text-[36px] font-bold'>Trending Now</h2>
 
       <div className='relative'>
         {/* Left Arrow */}

@@ -14,7 +14,7 @@ export function MovieCard({ movie, rank }: MovieCardProps) {
       to={`/movie/${movie.id}`}
       className='group relative flex flex-col gap-2'
     >
-      <div className='relative aspect-2/3 w-full overflow-hidden rounded-xl bg-muted border border-border shadow-sm transition group-hover:scale-[1.02]'>
+      <div className='relative aspect-2/3 w-full overflow-hidden rounded-xl bg-muted shadow-sm transition group-hover:scale-[1.02]'>
         {rank && (
           <span className='absolute top-2.5 left-2.5 z-10 w-8 h-8 rounded-full bg-secondary text-secondary-foreground font-bold flex items-center justify-center text-xs shadow border border-border'>
             {rank}

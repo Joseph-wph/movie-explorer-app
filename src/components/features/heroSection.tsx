@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import type { Movie } from '@/types/movie';
-import playIcon from '@/assets/icons/play.svg';
+import { WatchTrailerButton } from '@/components/movieDetail/watchTrailerButton';
 
 interface HeroSectionProps {
   movie: Movie;
@@ -50,14 +50,7 @@ export function HeroSection({ movie }: HeroSectionProps) {
 
           <div className='flex flex-col sm:flex-row items-center gap-4 pt-12 w-full max-w-sm sm:max-w-none'>
             {/* Tombol Watch Trailer */}
-            <button className='flex items-center justify-center w-full sm:w-57.5 h-13 rounded-full bg-black/40 px-6 font-semibold text-white border text-[16px] border-zinc-700/80 hover:bg-primary-300 transition-all backdrop-blur-md text-center gap-2'>
-              <p>Watch Trailer</p>
-              <img
-                src={playIcon}
-                alt='play icon'
-                className='h-6 w-auto object-contain'
-              />
-            </button>
+            <WatchTrailerButton />
 
             {/* Tombol See Detail */}
             <Link

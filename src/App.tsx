@@ -42,40 +42,44 @@
 // export default App;
 
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
+
+import { Toaster } from '@/components/ui/sonner';
+
 import { Navbar } from '@/components/layout/navbar';
 import { Footer } from '@/components/layout/footer';
+
 import HomePage from '@/pages/homePage';
 import DetailPage from '@/pages/detailPage';
-import './index.css';
 import SearchPage from '@/pages/searchPage';
+import FavoritesPage from '@/pages/favoritePage';
 
-function FavoritesPage() {
-  return (
-    <div className='container mx-auto px-4 space-y-4 py-8'>
-      <h2 className='text-3xl font-bold tracking-tight'>My Favorite Movies</h2>
-      <p className='text-muted-foreground'>
-        Film favorit yang Anda simpan akan muncul di sini.
-      </p>
-    </div>
-  );
-}
+import './index.css';
 
 function App() {
   return (
     <BrowserRouter>
-      <div className='min-h-screen bg-black text-white flex flex-col'>
+      <div className='flex min-h-screen flex-col bg-black text-white'>
         <Navbar />
 
         <main className='flex-1'>
           <Routes>
+            {/* HOME */}
             <Route path='/' element={<HomePage />} />
+
+            {/* FAVORITES */}
             <Route path='/favorites' element={<FavoritesPage />} />
+
+            {/* MOVIE DETAIL */}
             <Route path='/movie/:id' element={<DetailPage />} />
+
+            {/* SEARCH */}
             <Route path='/search' element={<SearchPage />} />
           </Routes>
         </main>
 
         <Footer />
+
+        <Toaster />
       </div>
     </BrowserRouter>
   );
