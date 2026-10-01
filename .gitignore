@@ -18,8 +18,6 @@ build
 *.tsbuildinfo
 
 # Environment variables
-.env
-.env.*
 !.env.example
 
 # Cache
@@ -31,7 +29,6 @@ build
 coverage
 
 # Editor directories and files
-.vscode/*
 !.vscode/extensions.json
 .idea
 .DS_Store
@@ -40,3 +37,4 @@ coverage
 *.njsproj
 *.sln
 *.sw?
+config.bat

@@ -74,7 +74,7 @@ export default function FavoritePage() {
             mb-8
 
             text-[24px]
-            font-extrabold
+            font-bold
             leading-tight
 
             sm:text-[26px]
@@ -145,7 +145,7 @@ export default function FavoritePage() {
             </p>
 
             <Link
-              to='/search'
+              to='/'
               className='
                 mt-7
                 flex
