@@ -1,4 +1,3 @@
-import { useNavigate } from 'react-router-dom';
 import { CalendarDays, Clapperboard, Heart } from 'lucide-react';
 import type { MovieDetail, Video } from '@/types/movie';
 import { getImageUrl, formatDate } from '@/lib/utils';
@@ -19,11 +18,8 @@ export function DetailHero({
   favoriteStatus,
   onFavorite,
 }: DetailHeroProps) {
-  const navigate = useNavigate();
-
   const handleFavoriteClick = () => {
     onFavorite();
-    navigate('/favorites');
   };
 
   const genreName =
@@ -45,13 +41,13 @@ export function DetailHero({
           className='h-full w-full object-cover object-center'
         />
 
-        <div className='absolute inset-0 bg-black/50' />
+        {/* <div className='absolute inset-0 bg-black/50' /> */}
 
-        <div className='absolute inset-0 bg-linear-to-b from-black/70 via-black/20 to-black' />
+        {/* <div className='absolute inset-0 bg-linear-to-b from-black/70 via-black/20 to-black' /> */}
 
         <div className='absolute inset-x-0 bottom-0 h-[60%] bg-linear-to-t from-black via-black/90 to-transparent' />
 
-        <div className='absolute inset-y-0 left-0 w-1/2 bg-linear-to-r from-black/70 to-transparent' />
+        {/* <div className='absolute inset-y-0 left-0 w-1/2 bg-linear-to-r from-black/70 to-transparent' /> */}
       </div>
 
       {/* CONTENT */}
